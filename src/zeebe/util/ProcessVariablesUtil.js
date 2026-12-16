@@ -1,19 +1,16 @@
-import { find, findIndex } from 'min-dash';
+import { find } from 'min-dash';
 
 import { getInputMappings, getOutputMappings } from './ExtensionElementsUtil.js';
 
 import { getParents } from '../../shared/util/ElementsUtil.js';
+import { findVariable } from '../../shared/util/VariablesUtil.js';
 
 export function addVariableToList(variablesList, newVariable) {
-  var foundIdx = findIndex(variablesList, function(variable) {
-    return (
-      variable.name === newVariable.name && variable.scope === newVariable.scope
-    );
-  });
+  var existingVariable = findVariable(variablesList, newVariable.name, newVariable.scope);
 
-  if (foundIdx >= 0) {
-    variablesList[foundIdx].origin = combineArrays(
-      variablesList[foundIdx].origin,
+  if (existingVariable) {
+    existingVariable.origin = combineArrays(
+      existingVariable.origin,
       newVariable.origin
     );
   } else {
