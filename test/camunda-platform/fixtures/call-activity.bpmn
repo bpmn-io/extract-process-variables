@@ -4,6 +4,7 @@
     <bpmn:callActivity id="CallActivity">
       <bpmn:extensionElements>
         <camunda:out sourceExpression="${foo}" target="variable1" />
+        <camunda:out variables="all" />
         <camunda:out source="foo" target="variable2" />
       </bpmn:extensionElements>
     </bpmn:callActivity>
